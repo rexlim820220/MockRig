@@ -165,6 +165,9 @@ private:
 
 class MockRig : public Rig {
 public:
+    MockRig() = default;
+    explicit MockRig(std::string /*name*/) {}  // name reserved for future use
+
     // Factory: create a named mock device and register it.
     MockVisionDevice* addVision(const std::string& id,
                                 const std::string& address = "192.168.0.10") {

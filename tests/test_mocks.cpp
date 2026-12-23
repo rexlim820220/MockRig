@@ -27,7 +27,7 @@ static int testsFailed = 0;
 // ---------------------------------------------------------------------------
 void test_vision_basic() {
     std::cout << "test_vision_basic\n";
-    mockrig::MockVisionDevice dev({.id = "cam1", .address = "192.168.0.10"});
+    mockrig::MockVisionDevice dev({"cam1", "192.168.0.10"});
 
     CHECK(!dev.isOpen());
     dev.open();
@@ -61,7 +61,7 @@ void test_vision_basic() {
 // ---------------------------------------------------------------------------
 void test_vision_unconfigured_throws() {
     std::cout << "test_vision_unconfigured_throws\n";
-    mockrig::MockVisionDevice dev({.id = "cam1"});
+    mockrig::MockVisionDevice dev({"cam1"});
     dev.open();
 
     bool threw = false;
@@ -78,7 +78,7 @@ void test_vision_unconfigured_throws() {
 // ---------------------------------------------------------------------------
 void test_io_basic() {
     std::cout << "test_io_basic\n";
-    mockrig::MockIODevice dev({.id = "gripper"});
+    mockrig::MockIODevice dev({"gripper"});
     dev.open();
 
     // Write then read back
@@ -105,7 +105,7 @@ void test_io_basic() {
 // ---------------------------------------------------------------------------
 void test_motion_basic() {
     std::cout << "test_motion_basic\n";
-    mockrig::MockMotionDevice dev({.id = "stage"});
+    mockrig::MockMotionDevice dev({"stage"});
     dev.open();
 
     // Initial position
@@ -176,7 +176,7 @@ void test_rig_composition() {
 // ---------------------------------------------------------------------------
 void test_call_reset() {
     std::cout << "test_call_reset\n";
-    mockrig::MockVisionDevice dev({.id = "cam"});
+    mockrig::MockVisionDevice dev({"cam"});
     dev.open();
     dev.whenCommand(1, {{"val", 42.0}});
 
