@@ -62,7 +62,7 @@ int main() {
     // --- Step 3: Check within tolerance ---
     std::cout << "\n[3] Tolerance check...\n";
     bool allPass = true;
-    for (const auto& m : loc) {
+    for (auto& m : loc) {
         double expected = (m.name == "x") ? 100.0 :
                           (m.name == "y") ? 200.0 : 0.0;
         m.pass = (std::abs(m.value - expected) <= m.tolerance);
@@ -105,7 +105,7 @@ int main() {
     std::cout << "\n[7] Vision: verify placement (CC, 15)...\n";
     auto verify = xg->runCommand(15);
     bool verifyPass = true;
-    for (const auto& m : verify) {
+    for (auto& m : verify) {
         m.pass = (std::abs(m.value) <= m.tolerance);
         std::cout << "    " << m.name << " = " << m.value
                   << " " << (m.pass ? "✓" : "✗") << "\n";
