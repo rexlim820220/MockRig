@@ -1,0 +1,29 @@
+# Build directories
+build/
+out/
+cmake-build-*/
+
+# Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.pdb
+*.aps
+*.idb
+*.opendb
+*.pch
+*.log
+
+# Build outputs
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+
+# OS
+Thumbs.db
+.DS_Store
